@@ -20,22 +20,36 @@ def janken_play():
     hand = request.form.get("hand", None)
     cpu = random.choice(["rock", "scissor", "paper"])
 
+    # 接待モード：CPUが必ず負ける
+    is_settai = request.form.get("is_settai")
+    if is_settai:
+        if hand is None:
+            hand = "rock"   # 後出しでもグー扱いにする
+        # プレイヤーの手に負ける手をCPUに出させる
+        lose_hand = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
+        cpu = lose_hand[hand]
+
+    is_win = False   # 最初は「勝っていない」にしておく
+
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -45,7 +59,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
