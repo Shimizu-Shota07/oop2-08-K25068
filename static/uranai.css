@@ -1,0 +1,93 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  background: linear-gradient(to bottom, #1b1440, #4b2c7a);
+  color: #2d2340;
+}
+
+main {
+  width: min(90%, 520px);
+  padding: 2rem;
+  background: #fffaf0;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  color: #4b2c7a;
+}
+
+form p {
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+form label {
+  width: 6em;
+  text-align: right;
+}
+
+form input {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #b9a6d9;
+  border-radius: 0.5rem;
+}
+
+button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1.1rem;
+  color: #fff;
+  background: #6a3fb5;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #54308f;
+}
+
+.info {
+  color: #6b5d80;
+  margin: 0.25rem 0;
+}
+
+/* 結果の数字バッジ（段階ごとに色を変える） */
+.rank {
+  display: inline-block;
+  margin: 1.5rem 0 1rem;
+  width: 6rem;
+  height: 6rem;
+  line-height: 6rem;
+  border-radius: 50%;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.rank-5 { background: #e6a700; }
+.rank-4 { background: #3fa66b; }
+.rank-3 { background: #3c8dcc; }
+.rank-2 { background: #8a7bb0; }
+.rank-1 { background: #8c8c8c; }
+
+.message {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
