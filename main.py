@@ -20,6 +20,15 @@ def janken_play():
     hand = request.form.get("hand", None)
     cpu = random.choice(["rock", "scissor", "paper"])
 
+    # 接待モード：CPUが必ず負ける
+    is_settai = request.form.get("is_settai")
+    if is_settai:
+        if hand is None:
+            hand = "rock"   # 後出しでもグー扱いにする
+        # プレイヤーの手に負ける手をCPUに出させる
+        lose_hand = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
+        cpu = lose_hand[hand]
+
     if hand == cpu:
         result_message = "あいこ"
     else:
