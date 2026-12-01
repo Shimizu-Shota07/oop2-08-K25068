@@ -2,13 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
   <main>
     <h1>占い結果</h1>
-    <p>名前: {{ name }}</p>
-    <p>生年月日: {{ birthday }}</p>
+    <p class="info">{{ name if name else "（名前なし）" }} さん</p>
+    <p class="info">生年月日: {{ birthday if birthday else "（未入力）" }}</p>
+    <div class="rank rank-{{ rank }}">{{ rank }}</div>
+    <p class="message">{{ message }}</p>
     <button type="button" onclick="window.history.back(); return false;">戻る</button>
   </main>
 </body>
