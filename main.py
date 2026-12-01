@@ -61,6 +61,16 @@ def janken_play():
                            hand=hand,
                            cpu=cpu,
                            is_win=is_win)
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "")
+    # 計算はステップ2で作る。今は受け取った値を表示するだけ
+    return render_template('uranai_play.html', name=name, birthday=birthday_str)
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
